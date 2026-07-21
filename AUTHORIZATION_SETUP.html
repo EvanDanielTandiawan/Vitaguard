@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>403 Forbidden Access Test</title>
+</head>
+<body>
+    <h2>Checklist Implementasi Authorization 403 Forbidden</h2>
+    <ul>
+        <li>✅ Middleware CheckRole → registered di Kernel.php dengan alias 'role'</li>
+        <li>✅ Admin routes → protected dengan Route::middleware(['role:admin'])</li>
+        <li>✅ Custom view errors/403.blade.php → sudah dibuat dengan design modern</li>
+        <li>✅ Exception Handler → updated untuk render custom 403 page</li>
+        <li>✅ User info display → custom error page menampilkan nama & role user</li>
+    </ul>
+
+    <h3>Cara Testing:</h3>
+    <ol>
+        <li>Login dengan akun member@gmail.com</li>
+        <li>Coba akses URL admin-only: /users, /members, /categories/create, /services/create, dll</li>
+        <li>Harusnya muncul halaman error 403 dengan pesan "Forbidden Access"</li>
+        <li>Pesan menampilkan: nama user, role (member), dan tombol kembali</li>
+    </ol>
+
+    <h3>Routes yang dilindungi (Admin Only):</h3>
+    <ul>
+        <li>GET/POST /users</li>
+        <li>GET/POST /members</li>
+        <li>GET/POST /categories</li>
+        <li>GET/POST /services</li>
+        <li>GET/POST /doctors/create, /doctors/edit, etc</li>
+        <li>GET/POST /articles/create, /articles/edit, etc</li>
+        <li>Semua AJAX admin endpoints (/ajax/*)</li>
+    </ul>
+
+    <h3>Behavior per Role:</h3>
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Aksi</th>
+            <th>Admin</th>
+            <th>Dokter</th>
+            <th>Member</th>
+        </tr>
+        <tr>
+            <td>Akses /users, /categories, /services, /members (admin only)</td>
+            <td>✅ Allowed</td>
+            <td>❌ 403 Forbidden</td>
+            <td>❌ 403 Forbidden</td>
+        </tr>
+        <tr>
+            <td>Akses /dashboard</td>
+            <td>✅ Allowed</td>
+            <td>✅ Allowed</td>
+            <td>✅ Allowed</td>
+        </tr>
+        <tr>
+            <td>Akses /articles, /doctors, /services (read-only)</td>
+            <td>✅ Allowed</td>
+            <td>✅ Allowed</td>
+            <td>✅ Allowed</td>
+        </tr>
+        <tr>
+            <td>Create/Edit/Delete articles (admin only)</td>
+            <td>✅ Allowed</td>
+            <td>❌ 403 Forbidden</td>
+            <td>❌ 403 Forbidden</td>
+        </tr>
+    </table>
+</body>
+</html>
